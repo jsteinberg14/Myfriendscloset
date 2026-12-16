@@ -12,7 +12,16 @@ Built as a single mobile-first HTML file with no build step and no dependencies.
 - **Giveaways:** post things you’re passing on, and friends can claim them.
 - **Feed:** “I’m wearing…” photos and “I’m looking for…” requests, with likes and comments.
 - **Activity:** incoming and outgoing requests in one place.
-- Soft boho chic look with automatic light and dark mode.
+- Soft, feminine design with large readable text, line icons, illustrated placeholders for items without photos, and automatic light and dark mode.
+
+## What’s in this repo
+
+```
+index.html              the whole app
+manifest.webmanifest    lets it install to a phone home screen
+icons/                  app icon (SVG and PNG sizes) and favicon
+LICENSE                 MIT
+```
 
 ## Run it locally
 
@@ -22,11 +31,11 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000. On a phone, use “Add to Home Screen” so it feels like an app.
+Then visit http://localhost:8000. On a phone, use “Add to Home Screen” and the app icon will appear.
 
 ## Deploy with GitHub Pages
 
-1. Push this folder to a GitHub repository.
+1. Push these files to the **root** of a GitHub repository (not inside a subfolder).
 2. In the repository, go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
 4. Your app will be live at `https://<your-username>.github.io/<repo-name>/`.
@@ -34,8 +43,6 @@ Then visit http://localhost:8000. On a phone, use “Add to Home Screen” so it
 ## Important: where data is stored
 
 This version saves everything in the browser’s `localStorage`, so data stays on one device. Friends will **not** see each other’s closets yet.
-
-(When the page runs inside claude.ai it can use that platform’s shared storage instead. Outside it, it falls back to the device.)
 
 To make groups truly shared and private, the next step is a backend. Good options:
 
@@ -49,7 +56,7 @@ All reads and writes go through the small `Store` object near the top of the scr
 - Shared backend with real sign-in and per-group security rules
 - Photo storage outside the database
 - Push notifications for requests and return reminders
-- Installable PWA (manifest and service worker)
+- Offline support (service worker)
 - Admin tools: remove members, regenerate invite code
 
 ## License
